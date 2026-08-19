@@ -1,0 +1,31 @@
+package com.Signalhire.Pages;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class LoginSignalHire {
+
+	WebDriver driver;
+
+	// create Driver
+
+	public LoginSignalHire(WebDriver driver) {
+		this.driver = driver;
+	}
+
+	@FindBy(id = "_email")
+	WebElement email;
+
+	@FindBy(name = "_password")
+	WebElement password;
+
+	@FindBy(xpath = "//button[@id='submit']")
+	WebElement loginbtn;
+
+	public void login_SignalHire(String uname, String pass) {
+		email.sendKeys(uname);
+		password.sendKeys(pass);
+		loginbtn.click();
+	}
+}
